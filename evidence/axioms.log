@@ -1,0 +1,8 @@
+'Triangulations.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangulations.constructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Koch.Replay.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Koch.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Koch.c111_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangulations.lower_bound : 90830965892 / 10000000000 < Koch.growth
+Triangulations.constructions :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∃ P, Koch.GeneralPosition P ∧ 90830965892 ^ n < 10000000000 ^ n * Koch.tr P

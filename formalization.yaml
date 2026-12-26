@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "More than 9.0830965892^n triangulations of planar point sets"
+  description: >-
+    For every sufficiently large n there exists a set of n points in the real
+    plane, no three collinear, admitting more than 9.0830965892^n distinct
+    triangulations. A triangulation is an inclusion-maximal crossing-free
+    straight-line graph on the given points. The limsup of the nth roots of
+    the maximum triangulation counts is strictly greater than 9.0830965892.
+    The proof constructs Koch chains following Rutschmann and Wettstein,
+    injects compatible trees into triangulations and bounds the growth
+    of their counts using a change of polynomial basis and a kernel-checked
+    46-level integer calculation. Supermultiplicativity extends the
+    construction to every sufficiently large size.
+  authors: ["Zichao Wei"]
+  responsible_maintainers: ["Zichao Wei"]
+  license: "MIT"
+classification:
+  arxiv: ["cs.CG", "math.CO"]
+  msc2020: ["52C10", "05C30"]
+sources:
+  - title: "Chains, Koch Chains, and Point Sets with many Triangulations"
+    authors: ["Daniel Rutschmann", "Manuel Wettstein"]
+    type: "paper"
+    relationship: "adapts"
+    id: "https://doi.org/10.1145/3585535"
+    location: "https://arxiv.org/abs/2203.07584v4"
+    note: >-
+      The Koch construction, enumeration by visible edges and generating
+      functions motivate this proof. Lemma 39 also leads to the interval
+      product. We prove a lower count by injection and use a different
+      finite certificate.
+  - title: "Zero-float monotone lower bound C_111 > 18166193/2000000 = 9.0830965 from the twin-K_32 Koch chain"
+    authors: ["Nakul Tiruviluamala"]
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/2c23ad9e8aaf3cea253842fe8b0950d6d6e2f8d3/C_111a_lb_v1"
+    location: "verify_111a.py"
+    note: >-
+      This earlier Python verifier informed the convolution, coarsening
+      and directed rounding strategy. Our proof reconstructs its own rows
+      from a single-edge seed and does not rely on that certificate.
+  - title: "Maximum number of triangulations of a planar point set"
+    type: "web discussion"
+    relationship: "background"
+    id: "https://github.com/teorth/optimizationproblems/blob/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/111a.md"
+    location: "Problem 111a"
+    note: "Source of the extremal question and the numerical comparison."
+  - title: "How the certificate reaches the geometric problem"
+    type: "other"
+    relationship: "other"
+    location: "notes/proof.md"
+    note: "Proof guide for this development. Priority and novelty are unknown."
+status:
+  scope: >-
+    Strict limsup lower bound and existence at every sufficiently large size.
+    The two placeholders in Challenge.lean specify the comparison targets.
+    Solution.lean and all of its local dependencies are proved without holes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0, Mathlib, Lake, Comparator, Python integer arithmetic."
+      prompting_notes: >-
+        Zichao Wei directed the search for a public problem, requested
+        autonomous parallel investigation and selected the 46-level proof
+        for submission. Codex and its agents selected problem 111a, studied
+        the sources, developed the argument and certificate, wrote the
+        Lean and Python code, ran checks and prepared the exposition and metadata.
+  spend_usd: "not tracked"
+  notes: >-
+    The two paths of the 46-level calculation and the power comparison use
+    decide +kernel. Python also reproduces the schedule independently.
+fidelity:
+  divergences: >-
+    Each edge is represented once in increasing label order on a fixed
+    injective placement. The limsup uses extended nonnegative reals to avoid
+    assuming an exponential upper bound. Values at size zero have no effect.
+    The all-sizes theorem clears denominators. No threshold size, optimality,
+    exact enumeration of all Koch triangulations or global upper bound is claimed.
+    The separate real-valued corollary assumes boundedness of the roots.
+review:
+  status: "unchecked"
+  notes: "The local checks are mechanical. No independent human review or source-author endorsement is claimed."
+alignment:
+  namespace: "Triangulations"
+  statements:
+    - {source: "Strict lower bound for problem 111a", lean: "Triangulations.lower_bound", module: "Solution", status: "proved"}
+    - {source: "All sufficiently large sizes", lean: "Triangulations.constructions", module: "Solution", status: "proved"}

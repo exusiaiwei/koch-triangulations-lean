@@ -1,0 +1,6 @@
+s=0, n=2, upper=1, lower=1, product=1, enumerated=1, convex=1
+s=1, n=3, upper=1, lower=1, product=1, enumerated=1, convex=1
+s=2, n=5, upper=2, lower=1, product=2, enumerated=2, convex=5
+s=3, n=9, upper=106, lower=4, product=424, enumerated=424, convex=429
+s=4, n=17, upper=86812, lower=11236, product=975419632, enumerated=975419632, convex=9694845
+s=5, n=33, upper=11428810631276, lower=7536323344, product=86131212354640695306944, enumerated=None, convex=14544636039226909
